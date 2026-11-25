@@ -1,0 +1,4 @@
+<%- include('../partials/header') %>
+<h1>Редактирование преподавателя</h1>
+<%- include('./teacherForm', { teacher, errors, action: `/teachers/${teacher.id}/edit`, buttonText: 'Сохранить изменения' }) %>
+<%- include('../partials/footer') %>

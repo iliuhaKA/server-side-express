@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<h1>Статистика</h1>
+
+<section class="course-card">
+    <dl>
+        <dt>Всего преподавателей</dt><dd><%= teacherCount %></dd>
+        <dt>Всего курсов</dt><dd><%= courseCount %></dd>
+    </dl>
+
+    <h2>Курсы по семестрам</h2>
+    <% if (semesters.length === 0) { %>
+        <p>Нет данных</p>
+    <% } else { %>
+        <ul>
+            <% semesters.forEach(row => { %>
+                <li><%= row.semester %> семестр: <%= row.count %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <h2>Курсы у каждого преподавателя</h2>
+    <ul>
+        <% teacherCourseCounts.forEach(row => { %>
+            <li><%= row.name %>: <%= row.count %></li>
+        <% }) %>
+    </ul>
+
+    <h2>Преподаватель с наибольшим количеством курсов</h2>
+    <% if (topTeacher) { %>
+        <p><strong><%= topTeacher.name %></strong> — <%= topTeacher.count %></p>
+    <% } else { %>
+        <p>Нет данных</p>
+    <% } %>
+</section>
+
+<%- include('partials/footer') %>
