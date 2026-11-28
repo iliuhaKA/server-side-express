@@ -1,6 +1,10 @@
 const { Op } = require('sequelize');
 const { Teacher, Course } = require('../models');
 
+function adminAction(req, action, teacherId) {
+    console.log(`ADMIN ACTION | ${req.session.user.email} | ${action} TEACHER | Teacher ID: ${teacherId} | ${new Date().toLocaleString('ru-RU')}`);
+}
+
 function emailIsValid(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
@@ -24,7 +28,10 @@ async function showCreateForm(req, res) {
 async function addTeacher(req, res, next) {
     try {
         const teacher = await validateAndCreateOrUpdate(req, res, null);
-        if (teacher) res.redirect('/teachers');
+        if (teacher) {
+            adminAction(req, 'CREATE', teacher.id);
+            res.redirect('/teachers');
+        }
     } catch (error) {
         next(error);
     }
@@ -60,7 +67,10 @@ async function updateTeacher(req, res, next) {
         const teacher = await Teacher.findByPk(req.params.id);
         if (!teacher) return res.status(404).render('404', { url: req.originalUrl });
         const updated = await validateAndCreateOrUpdate(req, res, teacher);
-        if (updated) res.redirect(`/teachers/${teacher.id}`);
+        if (updated) {
+            adminAction(req, 'UPDATE', teacher.id);
+            res.redirect(`/teachers/${teacher.id}`);
+        }
     } catch (error) {
         next(error);
     }
@@ -118,6 +128,7 @@ async function deleteTeacher(req, res, next) {
             });
         }
         await teacher.destroy();
+        adminAction(req, 'DELETE', teacher.id);
         res.redirect('/teachers');
     } catch (error) {
         next(error);

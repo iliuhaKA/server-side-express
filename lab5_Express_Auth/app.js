@@ -3,12 +3,25 @@
 require('dotenv').config();
 
 const express = require('express');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const morgan = require('morgan');
+const { Server } = require('socket.io');
+const session = require('express-session');
 const courseRoutes = require('./routes/courseRoutes');
 const teacherRoutes = require('./routes/teacherRoutes');
-const logger = require('./middleware/logger');
+const authRoutes = require('./routes/authRoutes');
 const sequelize = require('./config/database');
 const { Course, Teacher } = require('./models');
+const { isAuthenticated } = require('./middleware/auth');
+const notFound = require('./middleware/notFound');
+const errorHandler = require('./middleware/errorHandler');
+
 const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
+app.set('io', io);
 
 app.set('view engine', 'ejs');
 app.set('views', './views');
@@ -16,12 +29,35 @@ app.set('views', './views');
 app.use(express.urlencoded({extended: true}));
 
 app.use(express.static('public'));
-app.use(logger);
 
+const logStream = fs.createWriteStream(path.join(__dirname, 'logs', 'requests.log'), { flags: 'a' });
+app.use(morgan('dev'));
+app.use(morgan((tokens, req, res) =>
+    `${tokens.method(req, res)} ${tokens.url(req, res)} | ${tokens.status(req, res)} | ${tokens['response-time'](req, res)} ms | ${new Date().toLocaleString('ru-RU')}`,
+    { stream: logStream }
+));
+
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly:true,
+         sameSite: 'lax',
+         maxAge: 1000 * 60 * 60
+        }
+}));
+
+app.use((req, res, next) => {
+    res.locals.currentUser = req.session.user || null;
+    next();
+});
+
+app.use('/', authRoutes);
 app.use('/', courseRoutes);
 app.use('/', teacherRoutes);
 
-app.get('/statistics', async (req, res, next) => {
+app.get('/statistics', isAuthenticated, async (req, res, next) => {
     try {
         const [
             teacherCount,
@@ -65,16 +101,8 @@ app.get('/statistics', async (req, res, next) => {
     }
 });
 
-app.use((req, res) => {
-    res.status(404).render('404', {url: req.originalUrl});
-});
-
-app.use((err, req, res, next) => {
-    console.error(err);
-    res.status(err.status || 500).render('error', {
-        message: err.message || 'Произошла внутренняя ошибка приложения.'
-    });
-});
+app.use(notFound);
+app.use(errorHandler);
 
 async function start() {
     try {
@@ -82,7 +110,7 @@ async function start() {
         console.log('Database connection established');
         await sequelize.sync();
         const port = process.env.PORT || 3000;
-        app.listen(port, () => {
+        server.listen(port, () => {
             console.log(`Server started on http://localhost:${port}`);
         });
     } catch (error) {

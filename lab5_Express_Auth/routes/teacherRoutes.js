@@ -8,15 +8,17 @@ const {
     updateTeacher,
     deleteTeacher
 } = require('../controllers/teacherController');
+const { isAdmin } = require('../middleware/auth');
+const { teacherValidation, handleTeacherValidation } = require('../middleware/validation');
 
 const router = express.Router();
 
 router.get('/teachers', getTeachers);
-router.get('/teachers/new', showCreateForm);
-router.post('/teachers', addTeacher);
+router.get('/teachers/new', isAdmin, showCreateForm);
+router.post('/teachers', isAdmin, teacherValidation, handleTeacherValidation, addTeacher);
 router.get('/teachers/:id', getTeacherById);
-router.get('/teachers/:id/edit', showEditForm);
-router.post('/teachers/:id/edit', updateTeacher);
-router.post('/teachers/:id/delete', deleteTeacher);
+router.get('/teachers/:id/edit', isAdmin, showEditForm);
+router.post('/teachers/:id/edit', isAdmin, teacherValidation, handleTeacherValidation, updateTeacher);
+router.post('/teachers/:id/delete', isAdmin, deleteTeacher);
 
 module.exports = router;

@@ -37,4 +37,8 @@ th, td { border-bottom: 1px solid #e5e7eb; padding: 14px; text-align: left; vert
 .course-card dt { color: #6b7280; font-weight: bold; }
 .error-page { background: white; border-radius: 8px; padding: 40px; text-align: center; }
 .site-footer { background: #111827; color: #d1d5db; padding: 20px 0; }
+.notifications { position: fixed; right: 20px; bottom: 20px; width: min(360px, calc(100% - 40px)); z-index: 1000; }
+.notifications > strong { display: block; margin-bottom: 8px; }
+.notification { display: flex; justify-content: space-between; gap: 10px; background: #fff7ed; border-left: 5px solid #f97316; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.15); margin-top: 8px; padding: 12px; }
+.notification button { border: 0; background: transparent; cursor: pointer; font-size: 18px; }
 @media (max-width: 700px) { .header-content, .page-heading, .filters { align-items: stretch; flex-direction: column; } nav a { margin: 0 12px 0 0; } }

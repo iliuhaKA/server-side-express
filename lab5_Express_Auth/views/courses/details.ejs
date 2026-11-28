@@ -13,6 +13,7 @@
         <dt>Семестр</dt><dd><%= course.semester %></dd>
         <dt>Описание</dt><dd><%= course.description %></dd>
     </dl>
+    <% if (currentUser && currentUser.role === 'admin') { %>
     <div class="actions">
         <a class="button button-edit" href="/courses/<%= course.id %>/edit">Редактировать</a>
         <form method="POST" action="/courses/<%= course.id %>/delete"
@@ -20,6 +21,7 @@
             <button class="button button-delete" type="submit">Удалить</button>
         </form>
     </div>
+    <% } %>
 </section>
 
 <%- include('../partials/footer') %>

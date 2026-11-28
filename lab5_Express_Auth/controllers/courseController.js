@@ -1,6 +1,10 @@
 const { Op } = require('sequelize');
 const { Course, Teacher } = require('../models');
 
+function adminAction(req, action, courseId) {
+    console.log(`ADMIN ACTION | ${req.session.user.email} | ${action} COURSE | Course ID: ${courseId} | ${new Date().toLocaleString('ru-RU')}`);
+}
+
 async function getCourses(req, res, next) {
     try {
         const search = req.query.search ? String(req.query.search).trim() : '';
@@ -52,12 +56,19 @@ async function addCourse(req, res, next) {
     try {
         const teacher = await Teacher.findByPk(req.body.teacherId);
         if (!teacher) return renderCourseForm(req, res, 'courses/create', 'Преподаватель не найден');
-        await Course.create({
+        const course = await Course.create({
             title: req.body.title.trim(),
             credits: Number(req.body.credits),
             semester: Number(req.body.semester),
             description: req.body.description.trim(),
             teacherId: teacher.id
+        });
+        adminAction(req, 'CREATE', course.id);
+        const io = req.app.get('io');
+        if (io) io.emit('courseCreated', {
+            title: course.title,
+            teacherName: teacher.name,
+            createdAt: new Date()
         });
         res.redirect('/courses');
     } catch (error) {
@@ -91,6 +102,7 @@ async function updateCourse(req, res, next) {
             description: req.body.description.trim(),
             teacherId: teacher.id
         });
+        adminAction(req, 'UPDATE', course.id);
         res.redirect(`/courses/${course.id}`);
     } catch (error) {
         next(error);
@@ -102,6 +114,7 @@ async function deleteCourse(req, res, next) {
         const course = await Course.findByPk(req.params.id);
         if (!course) return res.status(404).render('404', { url: req.originalUrl });
         await course.destroy();
+        adminAction(req, 'DELETE', course.id);
         res.redirect('/courses');
     } catch (error) {
         next(error);

@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<h1>Вход</h1>
+<% if (errors.length) { %><div class="error-box"><ul><% errors.forEach(error => { %><li><%= error %></li><% }) %></ul></div><% } %>
+<form class="course-form" method="POST" action="/login">
+    <label>Email<input type="email" name="email" value="<%= values.email || '' %>" required></label>
+    <label>Пароль<input type="password" name="password" required></label>
+    <button class="button button-primary" type="submit">Войти</button>
+</form>
+<%- include('../partials/footer') %>

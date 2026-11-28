@@ -5,7 +5,7 @@
         <h1>Преподаватели</h1>
         <p>Список преподавателей</p>
     </div>
-    <a class="button button-primary" href="/teachers/new">Добавить преподавателя</a>
+    <% if (currentUser && currentUser.role === 'admin') { %><a class="button button-primary" href="/teachers/new">Добавить преподавателя</a><% } %>
 </div>
 
 <% if (typeof error !== 'undefined') { %>
@@ -30,11 +30,13 @@
                         <td><%= teacher.Courses ? teacher.Courses.length : 0 %></td>
                         <td class="actions">
                             <a class="button button-view" href="/teachers/<%= teacher.id %>">Просмотр</a>
-                            <a class="button button-edit" href="/teachers/<%= teacher.id %>/edit">Изменить</a>
-                            <form method="POST" action="/teachers/<%= teacher.id %>/delete"
-                                  onsubmit="return confirm('Удалить преподавателя?')">
-                                <button class="button button-delete" type="submit">Удалить</button>
-                            </form>
+                            <% if (currentUser && currentUser.role === 'admin') { %>
+                                <a class="button button-edit" href="/teachers/<%= teacher.id %>/edit">Изменить</a>
+                                <form method="POST" action="/teachers/<%= teacher.id %>/delete"
+                                      onsubmit="return confirm('Удалить преподавателя?')">
+                                    <button class="button button-delete" type="submit">Удалить</button>
+                                </form>
+                            <% } %>
                         </td>
                     </tr>
                 <% }) %>
