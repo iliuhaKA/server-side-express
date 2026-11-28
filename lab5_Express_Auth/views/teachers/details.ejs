@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+
+<div class="page-heading">
+    <h1><%= teacher.name %></h1>
+    <a class="button button-light" href="/teachers">К списку преподавателей</a>
+</div>
+
+<section class="course-card">
+    <dl>
+        <dt>Email</dt><dd><%= teacher.email %></dd>
+        <dt>Кафедра</dt><dd><%= teacher.department %></dd>
+        <dt>Учёная степень</dt><dd><%= teacher.academicDegree %></dd>
+        <dt>Количество курсов</dt><dd><%= teacher.Courses.length %></dd>
+    </dl>
+
+    <h2>Курсы преподавателя</h2>
+    <% if (teacher.Courses.length === 0) { %>
+        <div class="message">Курсы не найдены</div>
+    <% } else { %>
+        <ul>
+            <% teacher.Courses.forEach(course => { %>
+                <li><a href="/courses/<%= course.id %>"><%= course.title %></a></li>
+            <% }) %>
+        </ul>
+    <% } %>
+</section>
+
+<%- include('../partials/footer') %>
