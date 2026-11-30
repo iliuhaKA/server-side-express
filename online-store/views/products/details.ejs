@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+<h1><%= product.name %></h1>
+<div class="card">
+    <p><%= product.description %></p>
+    <p><strong>Категория:</strong> <a href="/categories/<%= product.Category.id %>"><%= product.Category.name %></a></p>
+    <p><strong>Бренд:</strong> <%= product.brand %></p>
+    <p><strong>Цена:</strong> <%= product.price %></p>
+    <p><strong>Остаток:</strong> <%= product.stock %></p>
+    <p><strong>Статус:</strong> <%= product.status %></p>
+</div>
+<% if (currentUser && currentUser.role === 'admin') { %>
+    <a class="button" href="/products/<%= product.id %>/edit">Редактировать</a>
+    <form class="inline-form" action="/products/<%= product.id %>/delete" method="POST" onsubmit="return confirm('Удалить товар?')">
+        <button class="button danger" type="submit">Удалить</button>
+    </form>
+<% } %>
+<%- include('../partials/footer') %>

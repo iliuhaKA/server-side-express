@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<h1>Новая категория</h1>
+<form method="POST" action="/categories" class="form">
+    <label>Название<input type="text" name="name" value="<%= values.name || '' %>" required></label>
+    <label>Описание<textarea name="description" required><%= values.description || '' %></textarea></label>
+    <label>Позиция<input type="number" name="position" min="1" max="100" value="<%= values.position || '' %>" required></label>
+    <label class="checkbox"><input type="checkbox" name="isActive" value="true" <%= values.isActive !== false ? 'checked' : '' %>> Активна</label>
+    <button type="submit">Сохранить</button>
+</form>
+<%- include('../partials/footer') %>

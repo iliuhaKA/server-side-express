@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<h1>Новый товар</h1>
+<form method="POST" action="/products" class="form">
+    <label>Название<input type="text" name="name" value="<%= values.name || '' %>" required></label>
+    <label>Описание<textarea name="description" required><%= values.description || '' %></textarea></label>
+    <label>Цена<input type="number" name="price" min="0.01" max="999999.99" step="0.01" value="<%= values.price || '' %>" required></label>
+    <label>Количество<input type="number" name="stock" min="0" max="100000" value="<%= values.stock || '' %>" required></label>
+    <label>Бренд<input type="text" name="brand" value="<%= values.brand || '' %>" required></label>
+    <label>Статус
+        <select name="status" required>
+            <option value="active" <%= values.status === 'active' ? 'selected' : '' %>>Активен</option>
+            <option value="inactive" <%= values.status === 'inactive' ? 'selected' : '' %>>Неактивен</option>
+            <option value="out_of_stock" <%= values.status === 'out_of_stock' ? 'selected' : '' %>>Нет в наличии</option>
+        </select>
+    </label>
+    <label>Категория
+        <select name="categoryId" required>
+            <option value="">Выберите категорию</option>
+            <% categories.forEach(function(category) { %>
+                <option value="<%= category.id %>" <%= String(values.categoryId) === String(category.id) ? 'selected' : '' %>><%= category.name %></option>
+            <% }) %>
+        </select>
+    </label>
+    <button type="submit">Сохранить</button>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<h1><%= category.name %></h1>
+<div class="card">
+    <p><%= category.description %></p>
+    <p><strong>Позиция:</strong> <%= category.position %></p>
+    <p><strong>Активна:</strong> <%= category.isActive ? 'Да' : 'Нет' %></p>
+</div>
+<% if (currentUser && currentUser.role === 'admin') { %>
+    <a class="button" href="/categories/<%= category.id %>/edit">Редактировать</a>
+    <form class="inline-form" action="/categories/<%= category.id %>/delete" method="POST" onsubmit="return confirm('Удалить категорию?')">
+        <button class="button danger" type="submit">Удалить</button>
+    </form>
+<% } %>
+<h2>Товары категории</h2>
+<table>
+    <thead><tr><th>Название</th><th>Бренд</th><th>Цена</th><th>Статус</th></tr></thead>
+    <tbody>
+    <% category.Products.forEach(function(product) { %>
+        <tr><td><a href="/products/<%= product.id %>"><%= product.name %></a></td><td><%= product.brand %></td><td><%= product.price %></td><td><%= product.status %></td></tr>
+    <% }) %>
+    </tbody>
+</table>
+<%- include('../partials/footer') %>

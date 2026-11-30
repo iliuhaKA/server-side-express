@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<h1>Профиль</h1>
+<div class="card">
+    <p><strong>Имя:</strong> <%= user.name %></p>
+    <p><strong>Email:</strong> <%= user.email %></p>
+    <p><strong>Роль:</strong> <%= user.role %></p>
+    <p><strong>Дата регистрации:</strong> <%= user.createdAt.toLocaleString('ru-RU') %></p>
+    <p><strong>Последний вход:</strong> <%= user.lastLogin ? user.lastLogin.toLocaleString('ru-RU') : 'Ещё не входил' %></p>
+</div>
+<%- include('partials/footer') %>
