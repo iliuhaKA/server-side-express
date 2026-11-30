@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<h1>Новый объект недвижимости</h1>
+<form method="POST" action="/properties" class="form">
+    <label>Название объявления<input name="title" value="<%= values.title || '' %>" required></label>
+    <label>Адрес<input name="address" value="<%= values.address || '' %>" required></label>
+    <label>Описание<textarea name="description" required><%= values.description || '' %></textarea></label>
+    <label>Цена (€)<input type="number" name="price" min="0.01" step="0.01" value="<%= values.price || '' %>" required></label>
+    <label>Площадь (м²)<input type="number" name="area" min="1" step="0.01" value="<%= values.area || '' %>" required></label>
+    <label>Количество комнат<input type="number" name="rooms" min="0" max="100" value="<%= values.rooms || 0 %>" required></label>
+    <label>Тип недвижимости
+        <select name="propertyType" required>
+            <option value="apartment" <%= values.propertyType === 'apartment' ? 'selected' : '' %>>Квартира</option>
+            <option value="house" <%= values.propertyType === 'house' ? 'selected' : '' %>>Дом</option>
+            <option value="commercial" <%= values.propertyType === 'commercial' ? 'selected' : '' %>>Коммерческая недвижимость</option>
+            <option value="land" <%= values.propertyType === 'land' ? 'selected' : '' %>>Земельный участок</option>
+        </select>
+    </label>
+    <label>Статус
+        <select name="status" required>
+            <option value="available" <%= values.status === 'available' ? 'selected' : '' %>>Доступен</option>
+            <option value="reserved" <%= values.status === 'reserved' ? 'selected' : '' %>>Забронирован</option>
+            <option value="sold" <%= values.status === 'sold' ? 'selected' : '' %>>Продан</option>
+            <option value="rented" <%= values.status === 'rented' ? 'selected' : '' %>>Сдан в аренду</option>
+        </select>
+    </label>
+    <label>Ответственный агент
+        <select name="agentId" required>
+            <option value="">Выберите агента</option>
+            <% agents.forEach(function(agent) { %>
+                <option value="<%= agent.id %>" <%= String(values.agentId) === String(agent.id) ? 'selected' : '' %>><%= agent.name %></option>
+            <% }) %>
+        </select>
+    </label>
+    <button type="submit">Сохранить объект</button>
+</form>
+<%- include('../partials/footer') %>

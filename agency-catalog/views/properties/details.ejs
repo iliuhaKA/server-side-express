@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<h1><%= property.title %></h1>
+<div class="card">
+    <p><strong>Адрес:</strong> <%= property.address %></p>
+    <p><%= property.description %></p>
+    <p><strong>Тип:</strong> <%= propertyTypeLabel(property.propertyType) %></p>
+    <p><strong>Цена:</strong> <%= property.price %> €</p>
+    <p><strong>Площадь:</strong> <%= property.area %> м²</p>
+    <p><strong>Комнаты:</strong> <%= property.rooms %></p>
+    <p><strong>Статус:</strong> <%= propertyStatusLabel(property.status) %></p>
+    <p><strong>Ответственный агент:</strong> <a href="/agents/<%= property.Agent.id %>"><%= property.Agent.name %></a></p>
+</div>
+<% if (currentUser && currentUser.role === 'admin') { %>
+    <a class="button" href="/properties/<%= property.id %>/edit">Редактировать</a>
+    <form class="inline-form" action="/properties/<%= property.id %>/delete" method="POST" onsubmit="return confirm('Удалить объект?')">
+        <button class="button danger" type="submit">Удалить</button>
+    </form>
+<% } %>
+<%- include('../partials/footer') %>

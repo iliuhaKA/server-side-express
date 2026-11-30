@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+<h1>Редактирование агента</h1>
+<form method="POST" action="/agents/<%= values.id || (agent && agent.id) %>" class="form">
+    <label>Имя и фамилия<input name="name" value="<%= values.name || '' %>" required></label>
+    <label>Email<input type="email" name="email" value="<%= values.email || '' %>" required></label>
+    <label>Телефон<input name="phone" value="<%= values.phone || '' %>" required></label>
+    <label>Специализация<input name="specialization" value="<%= values.specialization || '' %>" required></label>
+    <label>Опыт работы (лет)<input type="number" name="experienceYears" min="0" max="60" value="<%= values.experienceYears || 0 %>" required></label>
+    <label class="checkbox"><input type="checkbox" name="isActive" value="true" <%= values.isActive ? 'checked' : '' %>> Активный агент</label>
+    <button type="submit">Сохранить</button>
+</form>
+<%- include('../partials/footer') %>

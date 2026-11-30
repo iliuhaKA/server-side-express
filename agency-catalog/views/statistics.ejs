@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<h1>Статистика агентства</h1>
+<div class="stats-grid">
+    <div class="stat-card"><span>Объектов недвижимости</span><strong><%= propertyCount %></strong></div>
+    <div class="stat-card"><span>Агентов</span><strong><%= agentCount %></strong></div>
+    <div class="stat-card"><span>Средняя цена объектов</span><strong><%= averagePrice.toFixed(2) %> €</strong></div>
+    <div class="stat-card">
+        <span>Самый дорогой объект</span>
+        <strong><%= highestProperty ? highestProperty.title : 'Нет данных' %></strong>
+        <% if (highestProperty) { %><small><%= highestProperty.price %> €</small><% } %>
+    </div>
+</div>
+<h2>Объекты по статусам</h2>
+<table>
+    <thead><tr><th>Статус</th><th>Количество</th></tr></thead>
+    <tbody>
+    <% statusRows.forEach(function(row) { %>
+        <tr><td><%= propertyStatusLabel(row.status) %></td><td><%= row.count %></td></tr>
+    <% }) %>
+    </tbody>
+</table>
+<%- include('partials/footer') %>

@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+    <h1>Агенты</h1>
+    <% if (currentUser && currentUser.role === 'admin') { %>
+        <a class="button" href="/agents/create">Добавить агента</a>
+    <% } %>
+</div>
+<table>
+    <thead><tr><th>Имя</th><th>Специализация</th><th>Стаж</th><th>Телефон</th><th>Статус</th></tr></thead>
+    <tbody>
+    <% agents.forEach(function(agent) { %>
+        <tr>
+            <td><a href="/agents/<%= agent.id %>"><%= agent.name %></a></td>
+            <td><%= agent.specialization %></td>
+            <td><%= agent.experienceYears %> лет</td>
+            <td><%= agent.phone %></td>
+            <td><%= agent.isActive ? 'Работает' : 'Неактивен' %></td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+<%- include('../partials/footer') %>
